@@ -22,11 +22,26 @@ npm install
 npm run dev
 ```
 
-## Deploy to Google Cloud Run
+## Deploy & Migrate Across Google Cloud Run Organizations
+
+Use `scripts/migrate-cloud-run.sh` (`npm run deploy:cloudrun -- ...`) to deploy SHAD to a new project or migrate across Google Cloud Organizations with dedicated least-privilege IAM, Secret Manager sync, and automatic handling for enterprise Organization Policies (such as `iam.allowedPolicyMemberDomains` / Domain Restricted Sharing):
 
 ```bash
-gcloud run deploy shad \
-  --source . \
-  --region=asia-southeast1 \
-  --allow-unauthenticated
+# Fresh deploy into a target organization's GCP project (auto-detects org policy constraints)
+./scripts/migrate-cloud-run.sh --target-project <TARGET_PROJECT_ID> --region asia-southeast1
+
+# Migrate from an existing org's project, mirroring scaling limits + copying GEMINI_API_KEY secret
+./scripts/migrate-cloud-run.sh \
+  --source-project <OLD_ORG_PROJECT_ID> \
+  --target-project <NEW_ORG_PROJECT_ID> \
+  --region asia-southeast1 \
+  --copy-secret
+
+# Enterprise orgs blocking public allUsers: deploy with Cloud Run Direct IAP
+./scripts/migrate-cloud-run.sh \
+  --target-project <NEW_ORG_PROJECT_ID> \
+  --auth-mode iap \
+  --allow-domain <YOUR_ORG_DOMAIN>
 ```
+
+See [`docs/cloud-run-org-migration.md`](docs/cloud-run-org-migration.md) for IAM prerequisites, container digest promotion (`--mode image`), org-policy options (`iap`, `domain`, `no-invoker-iam-check`), and zero-downtime custom domain cutover.

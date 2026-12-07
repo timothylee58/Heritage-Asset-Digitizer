@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start"
+    "start": "next start",
+    "deploy:cloudrun": "bash scripts/migrate-cloud-run.sh"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
