@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true && (grep -qxF 'export NEXT_TELEMETRY_DISABLED=1' ~/.bashrc || echo 'export NEXT_TELEMETRY_DISABLED=1' >> ~/.bashrc) && ([ -f .env.local ] || cp .env.example .env.local) && NEXT_TELEMETRY_DISABLED=1 npm ci --prefer-offline --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "Next.js Dev Server",
+      "command": "npm run dev"
+    }
+  ]
+}
