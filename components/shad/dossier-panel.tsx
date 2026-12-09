@@ -243,22 +243,22 @@ export function DossierPanel({ payload }: DossierPanelProps) {
           <TableBody>
             {motif_metadata.element_symbolism.map((item, idx) => (
               <TableRow key={`${item.element}-${idx}`} id={`motif-${idx}`}>
-                <TableCell id="element">
+                <TableCell>
                   <span className="text-body-medium text-text-primary">
                     {item.element}
                   </span>
                 </TableCell>
-                <TableCell id="term">
+                <TableCell>
                   <span className="text-body-2-medium text-text-secondary">
                     {item.local_term}
                   </span>
                 </TableCell>
-                <TableCell id="role">
+                <TableCell>
                   <Chip variant="caption" color="neutral">
                     {ROLE_LABELS[item.geometric_role] ?? item.geometric_role}
                   </Chip>
                 </TableCell>
-                <TableCell id="meaning">
+                <TableCell>
                   <span className="text-body-2-regular text-text-secondary">
                     {item.cultural_meaning}
                   </span>
