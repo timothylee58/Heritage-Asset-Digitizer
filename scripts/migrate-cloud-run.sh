@@ -185,6 +185,10 @@ done
 command -v gcloud >/dev/null 2>&1 || err "gcloud CLI is not installed or not on PATH."
 command -v jq >/dev/null 2>&1 || err "jq is required to parse Cloud Run service metadata."
 
+# Override any stale [billing] quota_project in ~/.config/gcloud so GCS source
+# uploads bill quota against the active target project rather than a retired one.
+export CLOUDSDK_BILLING_QUOTA_PROJECT="$TARGET_PROJECT"
+
 case "$MODE" in
   source|image) ;;
   *) err "Invalid --mode '$MODE'. Expected 'source' or 'image'." ;;
@@ -575,7 +579,7 @@ if [[ "$SKIP_SMOKE_TEST" != "true" ]] && command -v curl >/dev/null 2>&1; then
     fi
   fi
 
-  if STATUS_BODY="$(curl -fsSL --max-time 20 "${CURL_HEADERS[@]}" "${SERVICE_URL}/api/status" 2>&1)"; then
+  if STATUS_BODY="$(curl -fsSL --max-time 20 ${CURL_HEADERS[@]+"${CURL_HEADERS[@]}"} "${SERVICE_URL}/api/status" 2>&1)"; then
     log "Smoke check passed: ${STATUS_BODY}"
   else
     warn "Smoke check did not return HTTP 200 (this is expected if --ingress internal or IAP interactive sign-in is active): ${STATUS_BODY}"
