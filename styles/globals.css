@@ -95,9 +95,27 @@ body {
 html {
   color-scheme: light;
   background-color: var(--color-background-full);
+  transition: font-size 160ms ease-out;
 }
 html.dark {
   color-scheme: dark;
+}
+html[data-font-scale="sm"] {
+  font-size: 92.5%;
+}
+html[data-font-scale="md"] {
+  font-size: 100%;
+}
+html[data-font-scale="lg"] {
+  font-size: 109.375%;
+}
+html[data-font-scale="xl"] {
+  font-size: 118.75%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
 }
 body {
   background-color: var(--color-background-full);
