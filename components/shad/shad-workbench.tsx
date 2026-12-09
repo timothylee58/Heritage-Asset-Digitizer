@@ -449,9 +449,12 @@ export function SHADWorkbench() {
               <Kbd>⌘K</Kbd>
             </Button>
 
-            <FontSizeControl />
+            <ThemeToggle
+              collapsed
+              className="size-8 rounded-lg border border-border-button-default bg-background-primary-default shadow-xs hover:border-border-button-hover hover:bg-background-primary-hover active:border-border-button-active active:bg-background-primary-active [&>svg]:size-4"
+            />
 
-            <ThemeToggle appearance="segmented" size="small" />
+            <FontSizeControl />
           </div>
         </div>
       </header>
