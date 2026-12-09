@@ -2,17 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  RiBox3Line,
   RiCamera3Line,
   RiCheckLine,
   RiContrastDrop2Line,
   RiDownload2Line,
   RiFileCopyLine,
-  RiGridLine,
-  RiNodeTree,
-  RiSparklingLine,
 } from "@remixicon/react";
-import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import {
   SegmentedControl,
@@ -74,7 +69,6 @@ export function GeometryStudio({
   const [groutWidth, setGroutWidth] = useState(1.5);
   const [copiedBpy, setCopiedBpy] = useState(false);
 
-  // Sync physical roughness & relief depth whenever specimen accession changes
   useEffect(() => {
     setRoughness(payload.geometry_descriptor.glaze_roughness);
     setReliefDepth(payload.geometry_descriptor.relief_depth_mm);
@@ -84,7 +78,6 @@ export function GeometryStudio({
     payload.geometry_descriptor.relief_depth_mm,
   ]);
 
-  // 1:1 unit cell restored SVG (for accurate Loupe comparison and 3D individual tile caps)
   const unitRestoredSvgDataUrl = useMemo(() => {
     const unitSvg = generateHeritageSvgMarkup(payload, {
       mode: "restored",
@@ -142,8 +135,8 @@ export function GeometryStudio({
       await viewerRef.current?.exportGlb(
         `${payload.accession_code.toLowerCase()}-${tileGrid}x${tileGrid}-slab.glb`,
       );
-      toast.success("Blender .GLB assembly exported", {
-        description: `Exported ${tileGrid}x${tileGrid} 3D mesh for File -> Import -> glTF 2.0.`,
+      toast.success("Blender .glb assembly exported", {
+        description: `Exported ${tileGrid}x${tileGrid} 3D mesh for glTF 2.0 import.`,
       });
     } catch (err) {
       toast.error("GLB export failed", {
@@ -191,26 +184,17 @@ export function GeometryStudio({
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Hero 3D Architectural Glaze & Relief Studio */}
+      {/* Hero Moment #2: 3D Architectural Glaze & Relief Studio */}
       <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <RiBox3Line
-                className="size-4 text-foreground-icon-secondary"
-                aria-hidden
-              />
-              <h3 className="text-headline-medium text-text-primary">
-                3D Architectural Glaze & Relief Studio
-              </h3>
-              <Chip variant="caption" color="cyan">
-                PBR Sobel Normal + Displacement
-              </Chip>
-            </div>
+          <div className="flex flex-col gap-0.5">
+            <h3 className="text-headline-medium text-text-primary">
+              3D glaze & relief studio
+            </h3>
             <p className="text-body-2-regular text-text-secondary">
               Inspect{" "}
               {payload.geometry_descriptor.relief_profile.replace(/_/g, " ")}{" "}
-              micro-topography across beveled shophouse dado assemblies under calibrated gallery lighting.
+              topography across beveled shophouse dado assemblies
             </p>
           </div>
 
@@ -221,23 +205,23 @@ export function GeometryStudio({
               leadingIcon={RiCamera3Line}
               onClick={() => void handleSnapshotPng()}
             >
-              Snapshot .PNG
+              Snapshot .png
             </Button>
             <Button
               size="small"
               leadingIcon={RiDownload2Line}
               onClick={() => void handleExportGlb()}
             >
-              Export .GLB ({tileGrid}×{tileGrid})
+              Export .glb ({tileGrid}×{tileGrid})
             </Button>
           </div>
         </div>
 
         {/* Studio Mode Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-separator-border bg-background-secondary-default px-3.5 py-2.5">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-separator-border bg-background-secondary-default px-4 py-3">
+          <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-caption-1-semibold text-text-secondary">
+              <span className="text-caption-1-medium text-text-secondary">
                 Assembly
               </span>
               <SegmentedControl
@@ -250,14 +234,14 @@ export function GeometryStudio({
                   }
                 }}
               >
-                <SegmentedControlItem id="1">1×1 Tile</SegmentedControlItem>
-                <SegmentedControlItem id="2">2×2 Quad</SegmentedControlItem>
-                <SegmentedControlItem id="3">3×3 Dado</SegmentedControlItem>
+                <SegmentedControlItem id="1">1×1</SegmentedControlItem>
+                <SegmentedControlItem id="2">2×2</SegmentedControlItem>
+                <SegmentedControlItem id="3">3×3</SegmentedControlItem>
               </SegmentedControl>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-caption-1-semibold text-text-secondary">
+              <span className="text-caption-1-medium text-text-secondary">
                 Surface
               </span>
               <SegmentedControl
@@ -272,17 +256,15 @@ export function GeometryStudio({
                 }}
               >
                 <SegmentedControlItem id="restored">
-                  Kiln Restored
+                  Restored
                 </SegmentedControlItem>
-                <SegmentedControlItem id="patina">
-                  Field Patina
-                </SegmentedControlItem>
+                <SegmentedControlItem id="patina">Patina</SegmentedControlItem>
               </SegmentedControl>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-caption-1-semibold text-text-secondary">
+            <span className="text-caption-1-medium text-text-secondary">
               Lighting
             </span>
             <SegmentedControl
@@ -299,9 +281,7 @@ export function GeometryStudio({
               <SegmentedControlItem id="shophouse">
                 Shophouse
               </SegmentedControlItem>
-              <SegmentedControlItem id="raking">
-                Raking Beam
-              </SegmentedControlItem>
+              <SegmentedControlItem id="raking">Raking</SegmentedControlItem>
             </SegmentedControl>
           </div>
         </div>
@@ -322,9 +302,9 @@ export function GeometryStudio({
         />
 
         {/* Physical Material Optics & Grazing Light Sliders */}
-        <div className="grid gap-4 rounded-2xl border border-separator-border bg-background-secondary-default p-4 sm:grid-cols-3">
+        <div className="grid gap-4 rounded-xl border border-separator-border bg-background-secondary-default p-4 sm:grid-cols-3">
           <Slider
-            label={isCloth ? "Cotton Weave Matte" : "Glaze Roughness"}
+            label={isCloth ? "Cotton weave matte" : "Glaze roughness"}
             value={Math.round(roughness * 100)}
             onChange={(v) => setRoughness(v / 100)}
             minValue={4}
@@ -332,15 +312,15 @@ export function GeometryStudio({
             formatValue={(v) => `${(v / 100).toFixed(2)}`}
           />
           <Slider
-            label={isCloth ? "Weave & Wax Relief" : "Cuerda Seca Relief"}
+            label={isCloth ? "Weave & wax relief" : "Cuerda seca relief"}
             value={Math.round(reliefDepth * 100)}
             onChange={(v) => setReliefDepth(v / 100)}
             minValue={5}
             maxValue={200}
-            formatValue={(v) => `${(v / 100).toFixed(2)}mm`}
+            formatValue={(v) => `${(v / 100).toFixed(2)} mm`}
           />
           <Slider
-            label="Key Light Azimuth"
+            label="Key light azimuth"
             value={lightAngle}
             onChange={setLightAngle}
             minValue={0}
@@ -352,42 +332,32 @@ export function GeometryStudio({
 
       {/* Two-Column Conservation Split-Loupe + 2D Crystallographic Vector Repeat */}
       <section className="grid gap-5 xl:grid-cols-2">
-        {/* Frontier Quartet #1: Digital Kiln Restoration Split-Loupe */}
+        {/* Digital Kiln Restoration Split-Loupe */}
         <div className="flex flex-col justify-between gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <RiContrastDrop2Line
-                  className="size-4 text-foreground-icon-secondary"
-                  aria-hidden
-                />
-                <h3 className="text-headline-medium text-text-primary">
-                  Digital Kiln Restoration Loupe
-                </h3>
-                <Chip variant="caption" color="cyan">
-                  gemini-nano-banana-2.1
-                </Chip>
-              </div>
+              <h3 className="text-headline-medium text-text-primary">
+                Kiln restoration loupe
+              </h3>
 
               <Button
+                variant="secondary"
                 size="small"
-                leadingIcon={RiSparklingLine}
+                leadingIcon={RiContrastDrop2Line}
                 disabled={isRestoring}
                 onClick={onRunKilnRestoration}
               >
-                {isRestoring
-                  ? "Synthesizing 1K..."
-                  : "Synthesize Kiln Restoration"}
+                {isRestoring ? "Synthesizing 1K..." : "Run kiln restoration"}
               </Button>
             </div>
 
             <p className="text-body-2-regular text-text-secondary">
               Compare weathered specimen against orthographic 1:1 restoration (
-              {payload.damage_regions.length} damage zones mapped).
+              {payload.damage_regions.length} damage zones mapped)
             </p>
 
             {/* Physical coordinate split-curtain frame */}
-            <div className="relative mx-auto aspect-square max-h-84 w-full overflow-hidden rounded-2xl border border-border-button-default bg-background-secondary-default select-none">
+            <div className="relative mx-auto aspect-square max-h-84 w-full overflow-hidden rounded-xl border border-separator-border bg-background-secondary-default select-none">
               <img
                 src={restoredUnitUrl}
                 alt="Restored specimen surface"
@@ -410,18 +380,18 @@ export function GeometryStudio({
                 className="pointer-events-none absolute inset-y-0 w-0.5 bg-background-primary-default shadow-sm"
               />
 
-              <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-background-primary-default/90 px-2 py-0.5 text-caption-2-medium text-text-secondary">
-                As Photographed
+              <span className="pointer-events-none absolute top-2 left-2 rounded-md bg-background-primary-default/90 px-2 py-0.5 text-caption-2-medium text-text-secondary">
+                Photographed
               </span>
-              <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-md bg-background-primary-default/90 px-2 py-0.5 text-caption-2-medium text-text-primary">
-                Kiln Restored
+              <span className="pointer-events-none absolute top-2 right-2 rounded-md bg-background-primary-default/90 px-2 py-0.5 text-caption-2-medium text-text-primary">
+                Restored
               </span>
             </div>
           </div>
 
           <div className="flex flex-col gap-3">
             <Slider
-              label="Conservation Split Curtain"
+              label="Split curtain"
               value={loupeSplit}
               onChange={setLoupeSplit}
               minValue={0}
@@ -430,12 +400,12 @@ export function GeometryStudio({
             />
 
             <div className="flex flex-col gap-2">
-              <span className="text-caption-1-semibold text-text-secondary">
-                Spatial Damage & Symmetry Repair Plan
+              <span className="text-caption-1-medium text-text-tertiary">
+                Damage & symmetry repair plan
               </span>
               {payload.damage_regions.length === 0 ? (
                 <p className="text-body-2-regular text-text-secondary">
-                  Minimal surface loss detected; de-hazing restores original pigment saturation.
+                  Minimal surface loss detected; de-hazing restores original pigment saturation
                 </p>
               ) : (
                 payload.damage_regions.slice(0, 2).map((dmg, idx) => (
@@ -447,20 +417,11 @@ export function GeometryStudio({
                       <span className="text-body-2-medium text-text-primary">
                         {dmg.label}
                       </span>
-                      <Chip
-                        variant="caption"
-                        color={
-                          dmg.severity === "severe"
-                            ? "rose"
-                            : dmg.severity === "moderate"
-                              ? "yellow"
-                              : "soft"
-                        }
-                      >
+                      <span className="font-mono text-caption-2-medium text-text-tertiary">
                         {dmg.severity}
-                      </Chip>
+                      </span>
                     </div>
-                    <p className="text-caption-1-medium text-text-secondary">
+                    <p className="text-caption-1-regular text-text-secondary">
                       {dmg.restoration_strategy}
                     </p>
                   </div>
@@ -474,16 +435,11 @@ export function GeometryStudio({
         <div className="flex flex-col justify-between gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <RiGridLine
-                  className="size-4 text-foreground-icon-secondary"
-                  aria-hidden
-                />
-                <h3 className="text-headline-medium text-text-primary">
-                  Vector Wallpaper Repeat (
-                  {payload.geometry_descriptor.symmetry_group})
-                </h3>
-              </div>
+              <h3 className="text-headline-medium text-text-primary">
+                Vector repeat (
+                <bdi dir="ltr">{payload.geometry_descriptor.symmetry_group}</bdi>
+                )
+              </h3>
               <div className="flex items-center gap-2">
                 <Button
                   variant="secondary"
@@ -499,20 +455,20 @@ export function GeometryStudio({
                   leadingIcon={RiDownload2Line}
                   onClick={handleDownloadSvg}
                 >
-                  .SVG
+                  Download .svg
                 </Button>
               </div>
             </div>
 
             <p className="text-body-2-regular text-text-secondary">
-              Resolution-independent crystallographic tessellation for UI backgrounds, borders, and laser/CNC stencils.
+              Resolution-independent crystallographic tessellation for UI surfaces, borders, and CNC stencils
             </p>
 
-            <div className="aspect-square max-h-84 w-full overflow-hidden rounded-2xl border border-separator-border bg-background-secondary-default p-3">
+            <div className="aspect-square max-h-84 w-full overflow-hidden rounded-xl border border-separator-border bg-background-secondary-default p-3">
               <img
                 src={svgDataUrl}
                 alt="Reconstructed crystallographic tile repeat"
-                className="mx-auto h-full rounded-xl object-contain"
+                className="mx-auto h-full rounded-lg object-contain"
               />
             </div>
           </div>
@@ -531,9 +487,9 @@ export function GeometryStudio({
                   if (next) setRepeatCount(next);
                 }}
               >
-                <SegmentedControlItem id="1">1×1 Unit</SegmentedControlItem>
-                <SegmentedControlItem id="3">3×3 Dado</SegmentedControlItem>
-                <SegmentedControlItem id="5">5×5 Field</SegmentedControlItem>
+                <SegmentedControlItem id="1">1×1 unit</SegmentedControlItem>
+                <SegmentedControlItem id="3">3×3 dado</SegmentedControlItem>
+                <SegmentedControlItem id="5">5×5 field</SegmentedControlItem>
               </SegmentedControl>
 
               <SegmentedControl
@@ -557,41 +513,36 @@ export function GeometryStudio({
             </div>
 
             <Slider
-              label="Mortar / Seam Width (px)"
+              label="Mortar seam width"
               value={groutWidth}
               onChange={setGroutWidth}
               minValue={0}
               maxValue={6}
               step={0.5}
-              formatValue={(v) => `${v}px`}
+              formatValue={(v) => `${v} px`}
             />
           </div>
         </div>
       </section>
 
       {/* Blender 4.x Procedural Principled BSDF v2 + Mesh Bridge */}
-      <section className="flex flex-col gap-3.5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+      <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-xl border border-separator-border bg-background-secondary-default">
-              <RiBox3Line
-                className="size-4 text-foreground-icon-primary"
-                aria-hidden
-              />
+          <div className="flex flex-col gap-0.5">
+            <div className="flex items-baseline gap-2">
+              <h3 className="text-headline-medium text-text-primary">
+                Blender 4.x Python bridge
+              </h3>
+              <span
+                dir="ltr"
+                className="font-mono text-caption-1-medium text-text-tertiary"
+              >
+                bpy · Principled BSDF v2
+              </span>
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-headline-medium text-text-primary">
-                  Blender 4.x Python Bridge (bpy)
-                </h3>
-                <Chip variant="caption" color="orange">
-                  Principled BSDF v2
-                </Chip>
-              </div>
-              <p className="text-caption-1-medium text-text-secondary">
-                Generates a 200mm beveled shophouse tile (or Batik mesh) with linear-RGB ColorRamp stops, clearcoat glaze, and cuerda seca bump nodes.
-              </p>
-            </div>
+            <p className="text-body-2-regular text-text-secondary">
+              Generates a 200 mm beveled shophouse tile or Batik mesh with linear-RGB ColorRamp stops, clearcoat glaze, and relief bump nodes
+            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -601,34 +552,22 @@ export function GeometryStudio({
               leadingIcon={copiedBpy ? RiCheckLine : RiFileCopyLine}
               onClick={() => void handleCopyBpy()}
             >
-              {copiedBpy ? "Copied bpy" : "Copy bpy Script"}
+              {copiedBpy ? "Copied" : "Copy bpy"}
             </Button>
             <Button
+              variant="secondary"
               size="small"
               leadingIcon={RiDownload2Line}
               onClick={handleDownloadBpy}
             >
-              Download _blender.py
+              Download .py
             </Button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-background-secondary-default px-3 py-2">
-          <RiNodeTree
-            className="size-4 shrink-0 text-foreground-icon-secondary"
-            aria-hidden
-          />
-          <span className="text-caption-1-medium text-text-secondary">
-            CLI headless run:{" "}
-            <code dir="ltr" className="font-mono text-text-primary">
-              blender --python {payload.accession_code.toLowerCase()}_blender.py
-            </code>
-          </span>
-        </div>
-
         <pre
           dir="ltr"
-          className="max-h-64 overflow-auto rounded-2xl border border-separator-border bg-background-secondary-default p-4 font-mono text-caption-1-medium text-text-primary"
+          className="max-h-64 overflow-auto rounded-xl border border-separator-border bg-background-secondary-default p-4 font-mono text-caption-1-medium text-text-primary"
         >
           <code>{blenderBpyScript}</code>
         </pre>

@@ -827,7 +827,7 @@ export const Relief3DViewer = forwardRef<
   return (
     <div
       className={cx(
-        "relative w-full overflow-hidden rounded-2xl border border-border-button-default bg-background-secondary-default transition-[height] duration-200 ease-out",
+        "relative w-full overflow-hidden rounded-xl border border-border-button-default bg-background-secondary-default",
         expanded ? "h-128 sm:h-148" : "h-96 sm:h-112",
       )}
     >
@@ -850,18 +850,18 @@ export const Relief3DViewer = forwardRef<
         <div className="flex items-center gap-2">
           <span
             dir="ltr"
-            className="font-mono text-caption-1-semibold text-text-primary"
+            className="font-mono text-caption-1-semibold text-text-primary tabular-nums"
           >
-            {symmetryGroup} · {physicalSpanMm}×{physicalSpanMm}mm
+            {symmetryGroup} · {physicalSpanMm}×{physicalSpanMm} mm
           </span>
           <span className="text-caption-2-medium text-text-tertiary">
             ({tileGrid}×{tileGrid} {isClothProfile ? "panel" : "dado"})
           </span>
         </div>
-        <span className="text-caption-2-medium text-text-secondary">
+        <span className="text-caption-2-medium text-text-secondary tabular-nums">
           {isClothProfile
-            ? "Hand-Drawn Cotton Weave · Sheen 0.48"
-            : `Vitreous Enamel · IOR 1.54 · ${reliefDepthMm.toFixed(2)}mm relief`}
+            ? "Hand-drawn cotton weave · sheen 0.48"
+            : `Vitreous enamel · IOR 1.54 · ${reliefDepthMm.toFixed(2)} mm relief`}
         </span>
       </div>
 
@@ -955,7 +955,7 @@ export const Relief3DViewer = forwardRef<
       </div>
 
       {/* Bottom-Start Gesture Legend + Texture Synthesis Indicator */}
-      <div className="pointer-events-none absolute bottom-3 start-3 z-20 flex items-center gap-2 rounded-lg border border-separator-border bg-background-primary-default/85 px-2.5 py-1 backdrop-blur-xs">
+      <div className="pointer-events-none absolute bottom-3 start-3 z-20 flex items-center gap-2 rounded-lg border border-separator-border bg-background-primary-default/85 px-3 py-1 backdrop-blur-xs">
         <span className="text-caption-2-medium text-text-secondary">
           {textureLoading
             ? "Synthesizing Sobel normal, displacement & roughness maps..."

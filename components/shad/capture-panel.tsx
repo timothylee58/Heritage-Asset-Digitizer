@@ -2,16 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  RiCameraLensFill,
   RiCameraLine,
-  RiFocus2Line,
   RiMapPin2Line,
   RiRefreshLine,
   RiScan2Line,
-  RiShieldCheckLine,
-  RiTerminalBoxLine,
 } from "@remixicon/react";
-import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { FileUpload } from "@/components/base/file-upload/file-upload";
 import { Input } from "@/components/base/input/input";
@@ -40,46 +35,6 @@ export interface CapturePanelProps {
   onSelectPreset: (preset: HeritageSpecimenPreset) => void;
   onUploadDataUrl: (dataUrl: string, fileName: string) => void;
   onDigitizeLive: () => void;
-}
-
-/**
- * Custom architectural optical-aperture Camera Logo mark anchoring the Left Rail.
- */
-function LeftRailCameraLogo() {
-  return (
-    <div
-      aria-hidden
-      className="relative flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border-button-default bg-background-secondary-default"
-    >
-      <svg
-        viewBox="0 0 36 36"
-        className="size-8 text-foreground-icon-primary"
-        fill="none"
-      >
-        <rect
-          x="3"
-          y="7"
-          width="30"
-          height="22"
-          rx="5"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path
-          d="M12 7L14.2 4H21.8L24 7"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <circle cx="18" cy="18" r="7" stroke="currentColor" strokeWidth="2" />
-        <circle cx="18" cy="18" r="2.8" fill="currentColor" />
-        <circle cx="28" cy="11.5" r="1.4" fill="currentColor" />
-      </svg>
-      <span className="absolute -end-1 -bottom-1 flex size-4 items-center justify-center rounded-full border border-border-button-default bg-background-primary-default">
-        <RiCameraLensFill className="size-2.5 text-accent-600" />
-      </span>
-    </div>
-  );
 }
 
 export function CapturePanel({
@@ -191,107 +146,30 @@ export function CapturePanel({
         : "error";
 
   return (
-    <aside className="flex w-full shrink-0 flex-col gap-5 lg:w-96 xl:w-100">
-      {/* Left Rail Camera Logo Header Card */}
-      <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-        <div className="flex items-center gap-3.5">
-          <LeftRailCameraLogo />
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <div className="flex items-center gap-2">
-              <h2 className="text-title-3-semibold text-text-primary">
-                Optical Specimen Intake
-              </h2>
-              <Chip variant="caption" color="soft">
-                Field Lens
-              </Chip>
-            </div>
-            <p className="text-body-2-regular text-text-secondary">
-              Snap a weathered shophouse tile or drop a Batik photograph.
-            </p>
-          </div>
-        </div>
-
-        <FileUpload
-          allowedExtensions={["jpg", "jpeg", "png", "webp"]}
-          maxBytes={10 * 1024 * 1024}
-          onUploadComplete={handleFileComplete}
-        />
-
-        <div className="flex items-center gap-2">
-          <Button
-            variant="secondary"
-            size="small"
-            leadingIcon={RiCameraLine}
-            onClick={() => setCameraOpen(true)}
-            className="flex-1"
-          >
-            Open Live Camera
-          </Button>
-          <Button
-            variant="primary"
-            size="small"
-            leadingIcon={isDigitizing ? RiRefreshLine : RiScan2Line}
-            disabled={isDigitizing}
-            onClick={onDigitizeLive}
-            className="flex-1"
-          >
-            {isDigitizing ? "Digitizing..." : "Digitize via Gemini 4"}
-          </Button>
-        </div>
-
-        <Input
-          label="Field Provenance Note"
-          placeholder="e.g., Armenian St. five-foot way dado, Penang"
-          value={fieldNote}
-          onChange={onFieldNoteChange}
-          leadingIcon={RiMapPin2Line}
-        />
-
-        <div className="flex items-center justify-between rounded-xl border border-separator-border bg-background-secondary-default px-3 py-2.5">
-          <div className="flex items-center gap-2">
-            <RiTerminalBoxLine
-              className="size-4 shrink-0 text-foreground-icon-secondary"
-              aria-hidden
-            />
-            <span className="text-body-2-medium text-text-primary">
-              Sandbox Python Colorimetry
-            </span>
-          </div>
-          <Switch
-            size="sm"
-            isSelected={enableCodeExecution}
-            onChange={onEnableCodeExecutionChange}
-            aria-label="Enable Gemini 4 sandbox Python pixel colorimetry"
-          />
-        </div>
-      </section>
-
-      {/* Optical Sample Plate & Spatial Damage Inspector */}
-      <section className="flex flex-col gap-3.5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+    <aside className="flex w-full flex-col gap-4">
+      {/* Primary Hero Moment: Optical Sample Plate + Field Intake */}
+      <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <RiFocus2Line
-              className="size-4 text-foreground-icon-secondary"
-              aria-hidden
-            />
-            <h3 className="text-headline-medium text-text-primary">
-              Optical Sample Plate
-            </h3>
-          </div>
-          <span dir="ltr" className="font-mono text-caption-1-medium text-text-tertiary">
+          <h2 className="text-headline-medium text-text-primary">
+            Optical sample plate
+          </h2>
+          <span
+            dir="ltr"
+            className="font-mono text-caption-1-medium text-text-tertiary"
+          >
             <bdi>{payload.accession_code}</bdi>
           </span>
         </div>
 
         {/* Physical coordinate specimen frame */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-button-default bg-background-secondary-default">
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-separator-border bg-background-secondary-default">
           <img
             src={activeImageSrc}
             alt={payload.motif_metadata.specimen_title}
             className="size-full object-cover"
           />
 
-          {/* Spatial Damage Bounding Boxes (Frontier Quartet #1) */}
+          {/* Spatial Damage Bounding Boxes */}
           {showDamageBoxes &&
             payload.damage_regions.map((dmg, idx) => {
               const [ymin, xmin, ymax, xmax] = dmg.box_2d;
@@ -305,9 +183,9 @@ export function CapturePanel({
                   key={`${dmg.label}-${idx}`}
                   style={{ top, left, width, height }}
                   title={`${dmg.label}: ${dmg.restoration_strategy}`}
-                  className="pointer-events-none absolute rounded-md border-2 border-dashed border-border-error-default bg-background-primary-default/25"
+                  className="pointer-events-none absolute overflow-hidden rounded-md border border-dashed border-border-error-default bg-background-primary-default/20"
                 >
-                  <span className="inline-block rounded-br-md bg-background-primary-default px-1.5 py-0.5 text-caption-2-medium text-text-error-primary">
+                  <span className="block max-w-full truncate rounded-br-md bg-background-primary-default/95 px-1.5 py-0.5 text-caption-2-medium text-text-error-primary">
                     {dmg.label}
                   </span>
                 </div>
@@ -324,12 +202,16 @@ export function CapturePanel({
                   top: `${swatch.sample_point.y * 100}%`,
                 }}
                 title={`${swatch.name} — Restored ${swatch.restored_hex}`}
-                className=" absolute -translate-x-1/2 -translate-y-1/2"
+                className="absolute -translate-x-1/2 -translate-y-1/2"
               >
-                <div className="flex size-6 items-center justify-center rounded-full border-2 border-border-button-default bg-background-primary-default shadow-xs">
+                <div className="flex h-6 items-center gap-1 rounded-full border border-border-button-default bg-background-primary-default ps-1.5 pe-2 shadow-xs">
                   <span
                     style={{ backgroundColor: swatch.restored_hex }}
-                    className="flex size-4 items-center justify-center rounded-full text-caption-2-medium text-text-white"
+                    className="size-3 shrink-0 rounded-full border border-separator-border"
+                  />
+                  <span
+                    dir="ltr"
+                    className="font-mono text-caption-2-semibold text-text-primary tabular-nums"
                   >
                     {idx + 1}
                   </span>
@@ -338,41 +220,94 @@ export function CapturePanel({
             ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <Switch
             size="sm"
             isSelected={showSamplePins}
             onChange={setShowSamplePins}
           >
-            Pigment Pins ({payload.color_system.swatches.length})
+            Pins ({payload.color_system.swatches.length})
           </Switch>
           <Switch
             size="sm"
             isSelected={showDamageBoxes}
             onChange={setShowDamageBoxes}
           >
-            Damage Masks ({payload.damage_regions.length})
+            Masks ({payload.damage_regions.length})
           </Switch>
         </div>
 
         <Meter
-          label="Physical Surface Preservation"
+          label="Surface preservation"
           value={payload.motif_metadata.preservation_score}
           valueLabel={`${payload.motif_metadata.preservation_score} / 100`}
           tone={preservationTone}
           description={payload.motif_metadata.weathering_diagnosis}
         />
+
+        {/* Field Intake Controls */}
+        <div className="flex flex-col gap-3 border-t border-separator-border pt-4">
+          <div className="flex items-center gap-2">
+            <Button
+              variant="primary"
+              size="small"
+              leadingIcon={isDigitizing ? RiRefreshLine : RiScan2Line}
+              disabled={isDigitizing}
+              onClick={onDigitizeLive}
+              className="flex-1"
+            >
+              {isDigitizing ? "Digitizing..." : "Digitize specimen"}
+            </Button>
+            <Button
+              variant="secondary"
+              size="small"
+              leadingIcon={RiCameraLine}
+              onClick={() => setCameraOpen(true)}
+            >
+              Camera
+            </Button>
+          </div>
+
+          <FileUpload
+            allowedExtensions={["jpg", "jpeg", "png", "webp"]}
+            maxBytes={10 * 1024 * 1024}
+            onUploadComplete={handleFileComplete}
+          />
+
+          <Input
+            label="Field provenance note"
+            placeholder="Armenian St. dado wall, Penang"
+            value={fieldNote}
+            onChange={onFieldNoteChange}
+            leadingIcon={RiMapPin2Line}
+          />
+
+          <div className="flex items-center justify-between pt-1">
+            <span className="text-body-2-regular text-text-secondary">
+              Python pixel colorimetry
+            </span>
+            <Switch
+              size="sm"
+              isSelected={enableCodeExecution}
+              onChange={onEnableCodeExecutionChange}
+              aria-label="Enable sandbox Python pixel colorimetry"
+            />
+          </div>
+        </div>
       </section>
 
-      {/* Straits Reference Specimens (Instant Judge Presets) */}
-      <section className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+      {/* Straits Reference Vault */}
+      <section className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-4">
         <div className="flex items-center justify-between">
           <h3 className="text-headline-medium text-text-primary">
-            Straits Reference Vault
+            Reference vault
           </h3>
-          <Chip variant="caption" color="neutral">
-            {STRAITS_SPECIMEN_PRESETS.length} Specimens
-          </Chip>
+          <span
+            dir="ltr"
+            className="font-mono text-caption-1-medium text-text-tertiary tabular-nums"
+          >
+            {STRAITS_SPECIMEN_PRESETS.length} specimens
+          </span>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -384,7 +319,7 @@ export function CapturePanel({
                 type="button"
                 onClick={() => onSelectPreset(preset)}
                 className={cx(
-                  "flex w-full items-center gap-3 rounded-2xl border p-2.5 text-start transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
+                  "flex w-full cursor-pointer items-center gap-3 rounded-xl border p-2.5 text-start transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
                   selected
                     ? "border-accent-500 bg-background-secondary-default"
                     : "border-border-button-default bg-background-primary-default hover:bg-background-secondary-hover active:bg-background-primary-active",
@@ -393,32 +328,37 @@ export function CapturePanel({
                 <img
                   src={preset.specimen_image_svg_data_url}
                   alt=""
-                  className="size-12 shrink-0 rounded-xl border border-separator-border object-cover"
+                  className="size-11 shrink-0 rounded-lg border border-separator-border object-cover"
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <div className="flex items-center justify-between gap-1.5">
-                    <span className="truncate text-body-medium text-text-primary">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-body-2-medium text-text-primary">
                       {preset.short_label}
                     </span>
-                    {preset.taboo_flag ? (
-                      <Chip variant="caption" color="rose">
-                        Taboo Gate
-                      </Chip>
-                    ) : (
-                      <Chip variant="caption" color="soft">
-                        {preset.year_badge}
-                      </Chip>
-                    )}
+                    <span
+                      dir="ltr"
+                      className={cx(
+                        "shrink-0 font-mono text-caption-2-medium",
+                        preset.taboo_flag
+                          ? "text-text-error-primary"
+                          : "text-text-tertiary",
+                      )}
+                    >
+                      {preset.taboo_flag ? "Restricted" : preset.year_badge}
+                    </span>
                   </div>
-                  <span className="truncate text-caption-1-medium text-text-secondary">
-                    {preset.settlement} · {preset.payload.geometry_descriptor.symmetry_group}
+                  <span className="truncate text-caption-1-regular text-text-secondary">
+                    {preset.settlement} ·{" "}
+                    <bdi dir="ltr">
+                      {preset.payload.geometry_descriptor.symmetry_group}
+                    </bdi>
                   </span>
                   <div className="mt-1 flex items-center gap-1">
                     {preset.payload.color_system.swatches.map((sw) => (
                       <span
                         key={sw.name}
                         style={{ backgroundColor: sw.restored_hex }}
-                        className="size-3 rounded-full border border-separator-border"
+                        className="size-2.5 rounded-full border border-separator-border"
                       />
                     ))}
                   </div>
@@ -427,16 +367,6 @@ export function CapturePanel({
             );
           })}
         </div>
-
-        <div className="flex items-center gap-2 rounded-xl bg-background-secondary-default px-3 py-2">
-          <RiShieldCheckLine
-            className="size-4 shrink-0 text-foreground-icon-secondary"
-            aria-hidden
-          />
-          <p className="text-caption-1-medium text-text-secondary">
-            Click any specimen to inspect immediately, or run live Gemini 4 analysis on it.
-          </p>
-        </div>
       </section>
 
       {/* Live WebRTC Camera Modal */}
@@ -444,11 +374,11 @@ export function CapturePanel({
         {({ close }) => (
           <>
             <ModalHeader
-              title="Field Shophouse Tile Capture"
+              title="Field tile capture"
               description="Align a physical ceramic tile or Batik swatch squarely inside the orthographic guide."
             />
             <ModalBody>
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-button-default bg-background-tertiary-default">
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border-button-default bg-background-tertiary-default">
                 <video
                   ref={videoRef}
                   playsInline
@@ -457,12 +387,12 @@ export function CapturePanel({
                 />
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-6 rounded-xl border border-dashed border-border-button-default"
+                  className="pointer-events-none absolute inset-6 rounded-lg border border-dashed border-border-button-default"
                 />
                 {!cameraReady && (
                   <div className="absolute inset-0 flex items-center justify-center bg-background-secondary-default">
                     <span className="text-body-medium text-text-secondary">
-                      Initializing camera lens...
+                      Initializing camera...
                     </span>
                   </div>
                 )}
@@ -477,7 +407,7 @@ export function CapturePanel({
                 disabled={!cameraReady}
                 onClick={handleCaptureFrame}
               >
-                Snap Orthographic Frame
+                Capture frame
               </Button>
             </ModalFooter>
           </>

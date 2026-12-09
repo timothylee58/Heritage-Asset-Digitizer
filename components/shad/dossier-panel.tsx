@@ -1,14 +1,5 @@
 "use client";
 
-import {
-  RiAlertLine,
-  RiBankLine,
-  RiCheckboxCircleLine,
-  RiCodeSSlashLine,
-  RiCompass3Line,
-  RiHistoryLine,
-  RiShieldFlashLine,
-} from "@remixicon/react";
 import { Accordion, AccordionItem } from "@/components/base/accordion/accordion";
 import { Chip } from "@/components/base/badges/chip";
 import {
@@ -26,225 +17,183 @@ export interface DossierPanelProps {
 }
 
 const ROLE_LABELS: Record<string, string> = {
-  central_medallion: "Central Medallion",
-  corner_spandrel: "Corner Spandrel",
-  border_frieze: "Border Frieze",
-  background_isen: "Background Isen",
-  diagonal_band: "Diagonal Band",
+  central_medallion: "Central medallion",
+  corner_spandrel: "Corner spandrel",
+  border_frieze: "Border frieze",
+  background_isen: "Background isen",
+  diagonal_band: "Diagonal band",
 };
 
 const CLEARANCE_CHIP: Record<
   SHADAssetPayload["cultural_decisions"]["cultural_usage_clearance"]["choice"],
   { label: string; color: "lime" | "blue" | "rose" | "yellow" }
 > = {
-  festive_auspicious: { label: "Cleared · Festive & Commercial", color: "lime" },
-  everyday_architectural: { label: "Cleared · Architectural Chrome", color: "blue" },
-  ancestral_mourning_taboo: { label: "Taboo · Ancestral Mourning", color: "rose" },
-  royal_court_larangan: { label: "Restricted · Royal Larangan", color: "yellow" },
+  festive_auspicious: { label: "Cleared · Commercial & festive", color: "lime" },
+  everyday_architectural: { label: "Cleared · Architectural", color: "blue" },
+  ancestral_mourning_taboo: { label: "Restricted · Mourning motif", color: "rose" },
+  royal_court_larangan: { label: "Restricted · Royal larangan", color: "yellow" },
 };
 
 export function DossierPanel({ payload }: DossierPanelProps) {
-  const { motif_metadata, cultural_decisions, sandbox_telemetry, geometry_descriptor } =
-    payload;
+  const {
+    motif_metadata,
+    cultural_decisions,
+    sandbox_telemetry,
+    geometry_descriptor,
+  } = payload;
 
   const clearanceMeta =
     CLEARANCE_CHIP[cultural_decisions.cultural_usage_clearance.choice] ??
     CLEARANCE_CHIP.everyday_architectural;
 
   const isTaboo =
-    cultural_decisions.cultural_usage_clearance.choice === "ancestral_mourning_taboo" ||
-    cultural_decisions.cultural_usage_clearance.choice === "royal_court_larangan";
+    cultural_decisions.cultural_usage_clearance.choice ===
+      "ancestral_mourning_taboo" ||
+    cultural_decisions.cultural_usage_clearance.choice ===
+      "royal_court_larangan";
+
+  const provenancePct = Math.round(
+    cultural_decisions.straits_authenticity.probability * 100,
+  );
+  const protocolPct = Math.round(
+    cultural_decisions.cultural_usage_clearance.confidence * 100,
+  );
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Frontier Quartet #2: Calibrated gemini-decision-1 Cultural Guardrail Gate */}
+      {/* Unified Archival Provenance & Cultural Clearance Ledger (Asymmetric 7:5 split) */}
       <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            {isTaboo ? (
-              <RiAlertLine className="size-5 text-foreground-icon-error" aria-hidden />
-            ) : (
-              <RiShieldFlashLine
-                className="size-5 text-foreground-icon-primary"
-                aria-hidden
-              />
-            )}
-            <div>
-              <h3 className="text-headline-medium text-text-primary">
-                Cultural Authenticity & Taboo Gate
-              </h3>
-              <p className="text-caption-1-medium text-text-tertiary">
-                Evaluated by <bdi dir="ltr">{cultural_decisions.evaluated_by}</bdi>
-              </p>
-            </div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <h3 className="text-headline-medium text-text-primary">
+              Cultural clearance & archival provenance
+            </h3>
+            <p
+              className={
+                isTaboo
+                  ? "text-body-2-medium text-text-error-primary"
+                  : "text-body-2-regular text-text-secondary"
+              }
+            >
+              {cultural_decisions.cultural_usage_clearance.advisory}
+            </p>
           </div>
-          <Chip variant="bold" color={clearanceMeta.color}>
+          <Chip variant="caption" color={clearanceMeta.color}>
             {clearanceMeta.label}
           </Chip>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="flex flex-col gap-1 rounded-2xl border border-separator-border bg-background-secondary-default p-3.5">
-            <span className="text-caption-1-medium text-text-secondary">
-              Straits Provenance P(Yes)
-            </span>
-            <div className="flex items-baseline gap-2">
+        <div className="grid gap-4 border-t border-separator-border pt-4 lg:grid-cols-12">
+          {/* Left 7 cols: Archival Provenance Metadata */}
+          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+            <div className="flex flex-col gap-1">
+              <span className="text-caption-1-medium text-text-tertiary">
+                Historical era
+              </span>
+              <span className="text-body-2-medium text-text-primary">
+                {motif_metadata.historical_era}
+              </span>
+              <span className="text-caption-1-regular text-text-secondary">
+                {motif_metadata.identified_style}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <span className="text-caption-1-medium text-text-tertiary">
+                Kiln or workshop
+              </span>
+              <span className="text-body-2-medium text-text-primary">
+                {motif_metadata.provenance_region}
+              </span>
+              <span className="text-caption-1-regular text-text-secondary">
+                {motif_metadata.kiln_or_workshop}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <span className="text-caption-1-medium text-text-tertiary">
+                Symmetry & relief
+              </span>
               <span
                 dir="ltr"
-                className="text-title-2-medium text-text-primary tabular-nums"
+                className="font-mono text-body-2-medium text-text-primary tabular-nums"
               >
-                {(cultural_decisions.straits_authenticity.probability * 100).toFixed(1)}%
+                {geometry_descriptor.symmetry_group} ·{" "}
+                {geometry_descriptor.relief_depth_mm} mm
               </span>
-              <span dir="ltr" className="text-caption-1-medium text-text-tertiary">
-                conf {(cultural_decisions.straits_authenticity.confidence * 100).toFixed(0)}%
+              <span className="text-caption-1-regular text-text-secondary">
+                {payload.generative_framework.technique}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-1 rounded-2xl border border-separator-border bg-background-secondary-default p-3.5">
-            <span className="text-caption-1-medium text-text-secondary">
-              Ceremonial Protocol Confidence
-            </span>
-            <div className="flex items-baseline gap-2">
+          {/* Right 5 cols: Compact Calibrated Figures */}
+          <div className="grid grid-cols-3 gap-3 self-start rounded-xl border border-separator-border bg-background-secondary-default p-4 lg:col-span-5">
+            <div className="flex flex-col gap-1">
+              <span className="text-caption-1-regular text-text-secondary">
+                Provenance
+              </span>
               <span
                 dir="ltr"
-                className="text-title-2-medium text-text-primary tabular-nums"
+                className="text-title-3-semibold text-text-primary tabular-nums"
               >
-                {(cultural_decisions.cultural_usage_clearance.confidence * 100).toFixed(1)}%
-              </span>
-              <span className="truncate text-caption-1-medium text-text-tertiary">
-                closed-world choice
+                {provenancePct}%
               </span>
             </div>
-          </div>
 
-          <div className="flex flex-col gap-1 rounded-2xl border border-separator-border bg-background-secondary-default p-3.5">
-            <span className="text-caption-1-medium text-text-secondary">
-              UI Token Contrast Rubric
-            </span>
-            <div className="flex items-baseline gap-2">
+            <div className="flex flex-col gap-1 border-s border-separator-border ps-3">
+              <span className="text-caption-1-regular text-text-secondary">
+                Protocol
+              </span>
               <span
                 dir="ltr"
-                className="text-title-2-medium text-text-primary tabular-nums"
+                className="text-title-3-semibold text-text-primary tabular-nums"
               >
-                {cultural_decisions.commercial_ui_suitability.score} /{" "}
+                {protocolPct}%
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1 border-s border-separator-border ps-3">
+              <span className="text-caption-1-regular text-text-secondary">
+                UI contrast
+              </span>
+              <span
+                dir="ltr"
+                className="text-title-3-semibold text-text-primary tabular-nums"
+              >
+                {cultural_decisions.commercial_ui_suitability.score}/
                 {cultural_decisions.commercial_ui_suitability.max_score}
               </span>
-              <span dir="ltr" className="text-caption-1-medium text-text-tertiary">
-                conf {(cultural_decisions.commercial_ui_suitability.confidence * 100).toFixed(0)}%
-              </span>
             </div>
           </div>
-        </div>
-
-        <div className="flex items-start gap-2.5 rounded-2xl border border-separator-border bg-background-secondary-default px-3.5 py-3">
-          {isTaboo ? (
-            <RiAlertLine
-              className="mt-0.5 size-4 shrink-0 text-foreground-icon-error"
-              aria-hidden
-            />
-          ) : (
-            <RiCheckboxCircleLine
-              className="mt-0.5 size-4 shrink-0 text-foreground-icon-secondary"
-              aria-hidden
-            />
-          )}
-          <p
-            className={
-              isTaboo
-                ? "text-body-2-medium text-text-error-primary"
-                : "text-body-2-regular text-text-secondary"
-            }
-          >
-            {cultural_decisions.cultural_usage_clearance.advisory}
-          </p>
-        </div>
-      </section>
-
-      {/* Archival Provenance & Kiln Ledger */}
-      <section className="grid gap-4 md:grid-cols-3">
-        <div className="flex flex-col gap-1.5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-          <div className="flex items-center gap-2 text-text-secondary">
-            <RiHistoryLine className="size-4 text-foreground-icon-tertiary" aria-hidden />
-            <span className="text-caption-1-semibold">Historical Era</span>
-          </div>
-          <p className="text-headline-medium text-text-primary">
-            {motif_metadata.historical_era}
-          </p>
-          <p className="text-body-2-regular text-text-secondary">
-            {motif_metadata.identified_style}
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-1.5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-          <div className="flex items-center gap-2 text-text-secondary">
-            <RiBankLine className="size-4 text-foreground-icon-tertiary" aria-hidden />
-            <span className="text-caption-1-semibold">Kiln / Workshop Lineage</span>
-          </div>
-          <p className="text-headline-medium text-text-primary">
-            {motif_metadata.provenance_region}
-          </p>
-          <p className="text-body-2-regular text-text-secondary">
-            {motif_metadata.kiln_or_workshop}
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-1.5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-          <div className="flex items-center gap-2 text-text-secondary">
-            <RiCompass3Line
-              className="size-4 text-foreground-icon-tertiary"
-              aria-hidden
-            />
-            <span className="text-caption-1-semibold">Crystallographic Group</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span dir="ltr" className="text-title-2-medium text-text-primary">
-              {geometry_descriptor.symmetry_group}
-            </span>
-            <Chip variant="caption" color="cyan">
-              {geometry_descriptor.relief_depth_mm}mm relief
-            </Chip>
-          </div>
-          <p className="text-body-2-regular text-text-secondary">
-            {payload.generative_framework.technique}
-          </p>
         </div>
       </section>
 
       {/* Motif Iconography & Structural Symbolism Table */}
       <section className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="text-headline-medium text-text-primary">
-              Iconographic & Geometric Breakdown
-            </h3>
-            <p className="text-body-2-regular text-text-secondary">
-              Detected visual elements mapped to Straits terminology and structural UI roles.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {motif_metadata.primary_elements.map((el) => (
-              <Chip key={el} variant="caption" color="soft">
-                {el}
-              </Chip>
-            ))}
-          </div>
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-headline-medium text-text-primary">
+            Motif elements & Straits terminology
+          </h3>
+          <p className="text-body-2-regular text-text-secondary">
+            Detected visual motifs mapped to local archival terms and structural roles
+          </p>
         </div>
 
         <Table aria-label="Detected motif symbolism">
           <TableHeader>
             <TableColumn id="element" isRowHeader>
-              Motif Element
+              Motif element
             </TableColumn>
-            <TableColumn id="term">Straits / Malay Term</TableColumn>
-            <TableColumn id="role">Structural Role</TableColumn>
-            <TableColumn id="meaning">Cultural Meaning</TableColumn>
+            <TableColumn id="term">Straits / Malay term</TableColumn>
+            <TableColumn id="role">Structural role</TableColumn>
+            <TableColumn id="meaning">Cultural meaning</TableColumn>
           </TableHeader>
           <TableBody>
             {motif_metadata.element_symbolism.map((item, idx) => (
               <TableRow key={`${item.element}-${idx}`} id={`motif-${idx}`}>
                 <TableCell>
-                  <span className="text-body-medium text-text-primary">
+                  <span className="text-body-2-medium text-text-primary">
                     {item.element}
                   </span>
                 </TableCell>
@@ -254,9 +203,9 @@ export function DossierPanel({ payload }: DossierPanelProps) {
                   </span>
                 </TableCell>
                 <TableCell>
-                  <Chip variant="caption" color="neutral">
+                  <span className="text-body-2-regular text-text-secondary">
                     {ROLE_LABELS[item.geometric_role] ?? item.geometric_role}
-                  </Chip>
+                  </span>
                 </TableCell>
                 <TableCell>
                   <span className="text-body-2-regular text-text-secondary">
@@ -269,37 +218,27 @@ export function DossierPanel({ payload }: DossierPanelProps) {
         </Table>
       </section>
 
-      {/* Frontier Quartet #3: Gemini 4 Thought Summaries & Sandbox Python Colorimetry */}
+      {/* Archivist Reasoning & Sandbox Python Colorimetry */}
       <section className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <RiCodeSSlashLine
-              className="size-4 text-foreground-icon-secondary"
-              aria-hidden
-            />
-            <h3 className="text-headline-medium text-text-primary">
-              Gemini 4 Archivist Reasoning & Sandbox Colorimetry
-            </h3>
-          </div>
-          <div className="flex items-center gap-2">
-            <Chip variant="caption" color="blue">
-              <bdi dir="ltr">{sandbox_telemetry.model_used}</bdi>
-            </Chip>
-            {sandbox_telemetry.duration_ms != null && (
-              <Chip variant="caption" color="soft">
-                <bdi dir="ltr">{sandbox_telemetry.duration_ms}ms</bdi>
-              </Chip>
-            )}
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-headline-medium text-text-primary">
+            Archivist reasoning & colorimetry
+          </h3>
+          <span
+            dir="ltr"
+            className="font-mono text-caption-1-medium text-text-tertiary tabular-nums"
+          >
+            <bdi>{sandbox_telemetry.model_used}</bdi>
+            {sandbox_telemetry.duration_ms != null
+              ? ` · ${sandbox_telemetry.duration_ms} ms`
+              : ""}
+          </span>
         </div>
 
-        <Accordion
-          defaultExpandedKeys={["thoughts", "python"]}
-          className="w-full"
-        >
+        <Accordion defaultExpandedKeys={["thoughts"]} className="w-full">
           <AccordionItem
             id="thoughts"
-            title={`Archivist Reasoning Trace (${sandbox_telemetry.thought_summaries.length} steps)`}
+            title={`Reasoning trace (${sandbox_telemetry.thought_summaries.length} steps)`}
           >
             <ol className="flex list-decimal flex-col gap-2 ps-5 text-body-2-regular text-text-secondary">
               {sandbox_telemetry.thought_summaries.map((step, idx) => (
@@ -311,9 +250,9 @@ export function DossierPanel({ payload }: DossierPanelProps) {
           {sandbox_telemetry.executed_python && (
             <AccordionItem
               id="python"
-              title="Sandbox Python Pixel De-Weathering Verification (code_execution)"
+              title="Python pixel de-weathering verification"
             >
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-2">
                 <pre
                   dir="ltr"
                   className="overflow-x-auto rounded-xl border border-separator-border bg-background-secondary-default p-3 font-mono text-caption-1-medium text-text-primary"
@@ -323,7 +262,7 @@ export function DossierPanel({ payload }: DossierPanelProps) {
                 {sandbox_telemetry.execution_stdout && (
                   <div className="flex items-center gap-2 rounded-xl bg-background-secondary-default px-3 py-2">
                     <span className="text-caption-1-semibold text-text-secondary">
-                      Stdout:
+                      Output
                     </span>
                     <code
                       dir="ltr"

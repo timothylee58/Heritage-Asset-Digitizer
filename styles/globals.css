@@ -95,7 +95,6 @@ body {
 html {
   color-scheme: light;
   background-color: var(--color-background-full);
-  transition: font-size 160ms ease-out;
 }
 html.dark {
   color-scheme: dark;

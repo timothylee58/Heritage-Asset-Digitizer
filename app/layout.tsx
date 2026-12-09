@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { Squada_One } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
 import { Toaster } from "@/components/base/toast/toast";
 import { cx } from "@/utils/cx";
 
-const squadaOne = Squada_One({
-  weight: "400",
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-source",
   display: "swap",
 });
 
@@ -28,7 +33,11 @@ export default function RootLayout({
       lang="en-US"
       dir="ltr"
       suppressHydrationWarning
-      className={cx(squadaOne.variable, "h-full bg-background-full font-sans antialiased")}
+      className={cx(
+        inter.variable,
+        jetbrainsMono.variable,
+        "h-full bg-background-full font-sans antialiased",
+      )}
     >
       <head>
         <script

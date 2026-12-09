@@ -236,7 +236,7 @@ export function FontSizeControl({ className }: FontSizeControlProps) {
               aria-pressed={selected}
               onPress={() => applyFontScale(opt.id)}
               className={cx(
-                "relative z-10 inline-flex h-7 min-w-6.5 cursor-pointer items-center justify-center rounded-full px-1.5 select-none sm:min-w-7 sm:px-2",
+                "relative z-10 inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-full px-2 select-none",
                 "transition-colors duration-150 ease-out",
                 "outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
                 opt.glyphTypeClass,

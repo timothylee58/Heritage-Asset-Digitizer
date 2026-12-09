@@ -8,16 +8,14 @@ import {
   RiBox3Line,
   RiCodeBoxLine,
   RiCommandLine,
+  RiContrastDrop2Line,
   RiFileCopyLine,
   RiFontSize2,
   RiKey2Line,
-  RiPaletteLine,
   RiScan2Line,
-  RiSparklingLine,
 } from "@remixicon/react";
 import { AgentThinking } from "@/components/application/agent-thinking/agent-thinking";
 import { ThemeToggle } from "@/components/application/theme/theme-toggle";
-import { Chip } from "@/components/base/badges/chip";
 import { StatusDot } from "@/components/base/badges/status-dot";
 import { Button } from "@/components/base/buttons/button";
 import {
@@ -93,16 +91,16 @@ function SHADTileEmblem() {
   return (
     <div
       aria-hidden
-      className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default"
+      className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border-button-default bg-background-secondary-default"
     >
       <svg
         viewBox="0 0 28 28"
-        className="size-5 text-foreground-icon-primary"
+        className="size-4 text-foreground-icon-primary"
         fill="none"
       >
-        <rect x="2.5" y="2.5" width="23" height="23" rx="4" stroke="currentColor" strokeWidth="1.8" />
-        <polygon points="14,5 23,14 14,23 5,14" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="14" cy="14" r="3.2" fill="currentColor" />
+        <rect x="3" y="3" width="22" height="22" rx="4" stroke="currentColor" strokeWidth="1.75" />
+        <polygon points="14,6 22,14 14,22 6,14" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="14" cy="14" r="2.75" fill="currentColor" />
       </svg>
     </div>
   );
@@ -141,7 +139,8 @@ export function SHADWorkbench() {
   const [globalAccentHex, setGlobalAccentHex] = useState<string | null>(null);
 
   const prefersReducedMotion = useReducedMotion();
-  const scrollFade = useScrollFade();
+  const leftScrollFade = useScrollFade();
+  const rightScrollFade = useScrollFade();
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY_NAME) ?? "";
@@ -382,29 +381,24 @@ export function SHADWorkbench() {
       className="flex min-h-screen flex-col bg-background-full text-text-primary lg:h-screen lg:overflow-hidden"
     >
       {/* Stationary Top Conservation Header (Outside Scroll Regions) */}
-      <header className="shrink-0 border-b border-border-button-default bg-background-primary-default px-4 py-2.5 sm:px-6 sm:py-3">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
+      <header className="shrink-0 border-b border-border-button-default bg-background-primary-default px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-2 md:min-h-10 md:flex-row md:items-center md:justify-between md:gap-4">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <SHADTileEmblem />
-            <div className="flex min-w-0 flex-col">
-              <div className="flex min-w-0 items-center gap-2">
-                <h1 className="shrink-0 text-title-2-medium text-text-primary">
-                  SHAD
-                </h1>
-                <span className="hidden truncate text-body-regular text-text-secondary xl:inline">
-                  The Straits Heritage Asset Digitizer
-                </span>
-              </div>
-              <p className="hidden truncate text-caption-1-medium text-text-tertiary sm:block">
-                George Town · Katong · Malacca — Physical Motif to Design System Pipeline
-              </p>
+            <div className="flex min-w-0 items-baseline gap-2">
+              <h1 className="shrink-0 text-headline-semibold text-text-primary">
+                SHAD
+              </h1>
+              <span className="hidden truncate text-body-2-regular text-text-secondary sm:inline">
+                Straits Heritage Asset Digitizer
+              </span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 md:shrink-0 md:flex-nowrap">
             <Select
               size="sm"
-              aria-label="Gemini 4 Archivist Model"
+              aria-label="Gemini 4 archivist model"
               selectedKey={selectedModel}
               onSelectionChange={(key) => {
                 if (key === "gemini-4-hydrogen" || key === "gemini-4-carbon") {
@@ -412,19 +406,19 @@ export function SHADWorkbench() {
                 }
               }}
               className="min-w-0 flex-1 sm:flex-initial"
-              triggerClassName="h-8 rounded-lg px-2.5 sm:min-w-44 lg:min-w-50"
+              triggerClassName="h-8 rounded-lg px-3 sm:min-w-44 lg:min-w-48"
             >
               <SelectItem
                 id="gemini-4-hydrogen"
-                textValue="Gemini 4 Hydrogen · Fast Field"
+                textValue="Gemini 4 Hydrogen · Fast"
               >
-                Gemini 4 Hydrogen · Fast Field
+                Gemini 4 Hydrogen · Fast
               </SelectItem>
               <SelectItem
                 id="gemini-4-carbon"
-                textValue="Gemini 4 Carbon · Deep Archivist"
+                textValue="Gemini 4 Carbon · Deep"
               >
-                Gemini 4 Carbon · Deep Archivist
+                Gemini 4 Carbon · Deep
               </SelectItem>
             </Select>
 
@@ -440,12 +434,11 @@ export function SHADWorkbench() {
             >
               <span className="flex items-center gap-1.5">
                 <StatusDot color={hasLiveKey ? "green" : "yellow"} />
-                <span>{hasLiveKey ? "Gemini 4 Live" : "API Key"}</span>
+                <span>{hasLiveKey ? "Gemini 4 live" : "API key"}</span>
               </span>
             </Button>
 
-            {/* Keep Commands & minimized Dark/Light toggle paired together across all viewports */}
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-2">
               <Button
                 variant="secondary"
                 size="small"
@@ -470,124 +463,130 @@ export function SHADWorkbench() {
 
       {/* Main Two-Column Conservation Bench */}
       <div className="mx-auto flex w-full max-w-[1600px] min-h-0 flex-1 flex-col gap-6 p-4 sm:p-6 lg:flex-row">
-        {/* Left Rail: Camera Logo + Capture + Straits Specimen Vault (Independent ScrollFade on desktop) */}
-        <div className="relative min-h-0 lg:h-full lg:overflow-y-auto lg:pe-1">
-          <CapturePanel
-            activeImageSrc={activeImageSrc}
-            activePresetId={activePresetId}
-            payload={payload}
-            fieldNote={fieldNote}
-            onFieldNoteChange={setFieldNote}
-            enableCodeExecution={enableCodeExecution}
-            onEnableCodeExecutionChange={setEnableCodeExecution}
-            isDigitizing={isDigitizing}
-            onSelectPreset={handleSelectPreset}
-            onUploadDataUrl={handleUploadDataUrl}
-            onDigitizeLive={() => void handleDigitizeLive()}
+        {/* Left Conservation Rail: Optical Sample Plate + Intake + Reference Vault */}
+        <div className="relative min-h-0 shrink-0 lg:h-full lg:w-[336px] xl:w-[352px]">
+          <div
+            onScroll={leftScrollFade.onScroll}
+            className="lg:h-full lg:overflow-y-auto lg:pb-8 lg:pe-1"
+          >
+            <CapturePanel
+              activeImageSrc={activeImageSrc}
+              activePresetId={activePresetId}
+              payload={payload}
+              fieldNote={fieldNote}
+              onFieldNoteChange={setFieldNote}
+              enableCodeExecution={enableCodeExecution}
+              onEnableCodeExecutionChange={setEnableCodeExecution}
+              isDigitizing={isDigitizing}
+              onSelectPreset={handleSelectPreset}
+              onUploadDataUrl={handleUploadDataUrl}
+              onDigitizeLive={() => void handleDigitizeLive()}
+            />
+          </div>
+          <ScrollFade
+            progress={leftScrollFade.progress}
+            surfaceClassName="from-background-full"
+            className="hidden lg:block"
           />
         </div>
 
-        {/* Right Workbench: Stationary Accession Header + ScrollFade Protected Tab Body */}
-        <main className="flex min-w-0 min-h-0 flex-1 flex-col gap-4">
-          {/* Stationary Specimen Accession Banner */}
-          <motion.div
-            key={payload.accession_code}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="shrink-0 rounded-3xl border border-border-button-default bg-background-primary-default p-4 sm:p-5"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    dir="ltr"
-                    className="font-mono text-caption-1-semibold text-text-tertiary"
-                  >
-                    <bdi>{payload.accession_code}</bdi>
-                  </span>
-                  <Chip
-                    variant="caption"
-                    color="soft"
-                    title={payload.motif_metadata.provenance_region}
-                    className="inline-block max-w-64 truncate align-middle sm:max-w-md xl:max-w-2xl"
-                  >
-                    {payload.motif_metadata.provenance_region}
-                  </Chip>
-                  <Chip variant="caption" color="cyan">
-                    Symmetry {payload.geometry_descriptor.symmetry_group}
-                  </Chip>
-                </div>
-                <h2 className="text-title-1-medium text-text-primary">
-                  {payload.motif_metadata.specimen_title}
-                </h2>
-                <p className="text-body-regular text-text-secondary">
-                  {payload.motif_metadata.identified_style} ·{" "}
-                  {payload.motif_metadata.historical_era}
-                </p>
-              </div>
-
-              {/* Quick Swatch Strip + 1-Click 3D Relief Studio Launcher */}
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1.5 rounded-2xl border border-separator-border bg-background-secondary-default px-3 py-2">
-                  {payload.color_system.swatches.map((sw) => (
-                    <div
-                      key={sw.name}
-                      title={`${sw.name}: ${sw.restored_hex}`}
-                      style={{ backgroundColor: sw.restored_hex }}
-                      className="size-6 rounded-full border border-separator-border"
-                    />
-                  ))}
-                </div>
-
-                <Button
-                  variant={activeTab === "geometry" ? "primary" : "secondary"}
-                  size="small"
-                  leadingIcon={RiBox3Line}
-                  onClick={() => setActiveTab("geometry")}
-                >
-                  3D Relief Studio
-                </Button>
-              </div>
-            </div>
-
-            {thinkingLabel && (
-              <div className="mt-3 rounded-2xl border border-separator-border bg-background-secondary-default px-3.5 py-2.5">
-                <AgentThinking variant="wave" label={thinkingLabel} />
-              </div>
-            )}
-          </motion.div>
-
-          {/* Tabs Navigation (Header kept outside vertical scroller) + ScrollFade Content Region */}
+        {/* Right Workbench: Unified Stationary Accession + Tab Header, ScrollFade Tab Body */}
+        <main className="flex min-w-0 min-h-0 flex-1 flex-col">
           <Tabs
             selectedKey={activeTab}
             onSelectionChange={(key) => setActiveTab(String(key))}
-            className="flex min-h-0 flex-1 flex-col gap-4"
+            className="flex min-h-0 flex-1 flex-col gap-5"
           >
-            <div className="shrink-0 overflow-x-auto rounded-2xl border border-border-button-default bg-background-primary-default px-3 pt-1 [scrollbar-width:none] sm:px-4 [&::-webkit-scrollbar]:hidden">
-              <TabList aria-label="Heritage digitization pipeline stages">
-                <Tab id="dossier" icon={RiArchiveDrawerLine}>
-                  1. Archivist Dossier & Taboo Gate
-                </Tab>
-                <Tab
-                  id="palette"
-                  icon={RiPaletteLine}
-                  count={payload.color_system.swatches.length}
+            <motion.div
+              key={payload.accession_code}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="shrink-0 rounded-3xl border border-border-button-default bg-background-primary-default px-5 pt-4"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-4">
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="flex flex-wrap items-center gap-2 text-caption-1-medium text-text-tertiary">
+                    <span
+                      dir="ltr"
+                      className="font-mono text-caption-1-semibold text-text-secondary"
+                    >
+                      <bdi>{payload.accession_code}</bdi>
+                    </span>
+                    <span aria-hidden>·</span>
+                    <span className="truncate">
+                      {payload.motif_metadata.provenance_region}
+                    </span>
+                    <span aria-hidden>·</span>
+                    <span dir="ltr" className="font-mono">
+                      {payload.geometry_descriptor.symmetry_group}
+                    </span>
+                  </div>
+                  <h2 className="text-title-2-medium text-text-primary">
+                    {payload.motif_metadata.specimen_title}
+                  </h2>
+                  <p className="text-body-2-regular text-text-secondary">
+                    {payload.motif_metadata.identified_style} ·{" "}
+                    {payload.motif_metadata.historical_era}
+                  </p>
+                </div>
+
+                {/* Signature Restored Pigment Strip + Contextual 3D Studio Action */}
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <div
+                    aria-label="Restored specimen pigments"
+                    className="flex items-center gap-1.5 rounded-full border border-separator-border bg-background-secondary-default px-3 py-1.5"
+                  >
+                    {payload.color_system.swatches.map((sw) => (
+                      <div
+                        key={sw.name}
+                        title={`${sw.name}: ${sw.restored_hex}`}
+                        style={{ backgroundColor: sw.restored_hex }}
+                        className="size-4 rounded-full border border-separator-border"
+                      />
+                    ))}
+                  </div>
+
+                  {activeTab !== "geometry" && (
+                    <Button
+                      variant="secondary"
+                      size="small"
+                      leadingIcon={RiBox3Line}
+                      onClick={() => setActiveTab("geometry")}
+                    >
+                      3D relief studio
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              {thinkingLabel && (
+                <div className="mb-4 rounded-xl border border-separator-border bg-background-secondary-default px-3 py-2">
+                  <AgentThinking variant="wave" label={thinkingLabel} />
+                </div>
+              )}
+
+              <div className="overflow-x-auto border-t border-separator-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <TabList
+                  aria-label="Conservation workbench views"
+                  className="border-b-0"
                 >
-                  2. HEX / OKLCH & Live UI Tokens
-                </Tab>
-                <Tab id="geometry" icon={RiBox3Line}>
-                  3. 3D Relief Studio, Loupe & SVG
-                </Tab>
-                <Tab id="payload" icon={RiCodeBoxLine}>
-                  4. SHAD JSON & Engine Prompts
-                </Tab>
-              </TabList>
-            </div>
+                  <Tab id="dossier">Archivist dossier</Tab>
+                  <Tab
+                    id="palette"
+                    count={payload.color_system.swatches.length}
+                  >
+                    Pigments & tokens
+                  </Tab>
+                  <Tab id="geometry">3D relief & vector</Tab>
+                  <Tab id="payload">JSON & prompts</Tab>
+                </TabList>
+              </div>
+            </motion.div>
 
             <div className="relative min-h-0 flex-1">
               <div
-                onScroll={scrollFade.onScroll}
+                onScroll={rightScrollFade.onScroll}
                 className="h-full overflow-y-auto pb-8 lg:pe-1"
               >
                 <TabPanel id="dossier">
@@ -617,7 +616,7 @@ export function SHADWorkbench() {
                 </TabPanel>
               </div>
               <ScrollFade
-                progress={scrollFade.progress}
+                progress={rightScrollFade.progress}
                 surfaceClassName="from-background-full"
               />
             </div>
@@ -630,11 +629,11 @@ export function SHADWorkbench() {
         {({ close }) => (
           <>
             <ModalHeader
-              title="Gemini 4 API Configuration"
+              title="Gemini 4 API key"
               description={
                 serverKeyConfigured
-                  ? "A server-side GEMINI_API_KEY is active. You may optionally override it for this browser session."
-                  : "Enter a Google AI Studio API key to enable live Gemini 4 Vision, gemini-decision-1, and gemini-nano-banana-2.1 synthesis."
+                  ? "A server-side GEMINI_API_KEY is active. You can override it for this browser session."
+                  : "Enter a Google AI Studio key to run live Gemini 4 Vision, cultural clearance, and kiln restoration."
               }
             />
             <ModalBody>
@@ -647,14 +646,14 @@ export function SHADWorkbench() {
                 className="flex flex-col gap-3"
               >
                 <Input
-                  label="Gemini API Key"
+                  label="API key"
                   type="password"
                   placeholder="AIzaSy..."
                   inputDir="ltr"
                   value={draftApiKey}
                   onChange={setDraftApiKey}
                   leadingIcon={RiKey2Line}
-                  hint="Stored only in your browser's localStorage and sent via x-gemini-api-key over HTTPS."
+                  hint="Saved in browser localStorage and sent via x-gemini-api-key over HTTPS"
                 />
               </form>
             </ModalBody>
@@ -663,7 +662,7 @@ export function SHADWorkbench() {
                 Cancel
               </Button>
               <Button type="submit" form="shad-key-form">
-                Save Key
+                Save key
               </Button>
             </ModalFooter>
           </>
@@ -720,22 +719,22 @@ export function SHADWorkbench() {
           }
         }}
       >
-        <CommandPaletteSection title="Gemini 4 Frontier Quartet & 3D Studio">
+        <CommandPaletteSection title="Workbench actions">
           <CommandPaletteItem id="view:3d" icon={RiBox3Line}>
-            Open 3D Architectural Glaze & Relief Studio
+            Open 3D glaze & relief studio
           </CommandPaletteItem>
           <CommandPaletteItem id="run:digitize" icon={RiScan2Line}>
-            Digitize Active Specimen via Gemini 4 + Decision Gate
+            Digitize active specimen
           </CommandPaletteItem>
-          <CommandPaletteItem id="run:restore" icon={RiSparklingLine}>
-            Synthesize 1K Kiln Restoration (gemini-nano-banana-2.1)
+          <CommandPaletteItem id="run:restore" icon={RiContrastDrop2Line}>
+            Run 1K kiln restoration
           </CommandPaletteItem>
           <CommandPaletteItem id="open:key" icon={RiKey2Line}>
-            Configure Gemini API Key
+            Configure Gemini API key
           </CommandPaletteItem>
         </CommandPaletteSection>
 
-        <CommandPaletteSection title="Straits Reference Specimens">
+        <CommandPaletteSection title="Reference specimens">
           {STRAITS_SPECIMEN_PRESETS.map((preset) => (
             <CommandPaletteItem
               key={preset.id}
@@ -747,7 +746,7 @@ export function SHADWorkbench() {
           ))}
         </CommandPaletteSection>
 
-        <CommandPaletteSection title="Text Size & Accessibility (A/a)">
+        <CommandPaletteSection title="Text size (A/a)">
           {FONT_SCALE_OPTIONS.map((opt) => (
             <CommandPaletteItem
               key={opt.id}
@@ -759,15 +758,15 @@ export function SHADWorkbench() {
           ))}
         </CommandPaletteSection>
 
-        <CommandPaletteSection title="Developer Exports">
+        <CommandPaletteSection title="Developer exports">
           <CommandPaletteItem id="copy:tw4" icon={RiFileCopyLine}>
-            Copy Tailwind CSS v4 @theme Tokens
+            Copy Tailwind CSS v4 @theme tokens
           </CommandPaletteItem>
           <CommandPaletteItem id="copy:bpy" icon={RiBox3Line}>
-            Copy Blender 4.x Python (bpy) Script
+            Copy Blender 4.x Python (bpy) script
           </CommandPaletteItem>
           <CommandPaletteItem id="copy:json" icon={RiCodeBoxLine}>
-            Copy Structured SHAD JSON Payload
+            Copy structured SHAD JSON payload
           </CommandPaletteItem>
         </CommandPaletteSection>
       </CommandPalette>
