@@ -209,7 +209,7 @@ export function FontSizeControl({ className }: FontSizeControlProps) {
     >
       <span
         aria-hidden
-        className=" hidden items-center ps-2 pe-0.5 text-foreground-icon-tertiary sm:inline-flex"
+        className="hidden items-center ps-2 pe-0.5 text-foreground-icon-tertiary lg:inline-flex"
       >
         <RiFontSize2 className="size-3.5" />
       </span>
@@ -236,7 +236,7 @@ export function FontSizeControl({ className }: FontSizeControlProps) {
               aria-pressed={selected}
               onPress={() => applyFontScale(opt.id)}
               className={cx(
-                "relative z-10 inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-full px-2 select-none",
+                "relative z-10 inline-flex h-7 min-w-6.5 cursor-pointer items-center justify-center rounded-full px-1.5 select-none sm:min-w-7 sm:px-2",
                 "transition-colors duration-150 ease-out",
                 "outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
                 opt.glyphTypeClass,

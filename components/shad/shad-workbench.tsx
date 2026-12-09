@@ -382,25 +382,28 @@ export function SHADWorkbench() {
       className="flex min-h-screen flex-col bg-background-full text-text-primary lg:h-screen lg:overflow-hidden"
     >
       {/* Stationary Top Conservation Header (Outside Scroll Regions) */}
-      <header className="shrink-0 border-b border-border-button-default bg-background-primary-default px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <header className="shrink-0 border-b border-border-button-default bg-background-primary-default px-4 py-2.5 sm:px-6 sm:py-3">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <SHADTileEmblem />
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <h1 className="text-title-2-medium text-text-primary">SHAD</h1>
-                <span className="hidden text-body-regular text-text-secondary sm:inline">
+            <div className="flex min-w-0 flex-col">
+              <div className="flex min-w-0 items-center gap-2">
+                <h1 className="shrink-0 text-title-2-medium text-text-primary">
+                  SHAD
+                </h1>
+                <span className="hidden truncate text-body-regular text-text-secondary xl:inline">
                   The Straits Heritage Asset Digitizer
                 </span>
               </div>
-              <p className="text-caption-1-medium text-text-tertiary">
+              <p className="hidden truncate text-caption-1-medium text-text-tertiary sm:block">
                 George Town · Katong · Malacca — Physical Motif to Design System Pipeline
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 md:shrink-0 md:flex-nowrap">
             <Select
+              size="sm"
               aria-label="Gemini 4 Archivist Model"
               selectedKey={selectedModel}
               onSelectionChange={(key) => {
@@ -408,7 +411,8 @@ export function SHADWorkbench() {
                   setSelectedModel(key);
                 }
               }}
-              triggerClassName="min-w-[205px]"
+              className="min-w-0 flex-1 sm:flex-initial"
+              triggerClassName="h-8 rounded-lg px-2.5 sm:min-w-44 lg:min-w-50"
             >
               <SelectItem
                 id="gemini-4-hydrogen"
@@ -432,6 +436,7 @@ export function SHADWorkbench() {
                 setDraftApiKey(userApiKey);
                 setKeyModalOpen(true);
               }}
+              className="shrink-0"
             >
               <span className="flex items-center gap-1.5">
                 <StatusDot color={hasLiveKey ? "green" : "yellow"} />
@@ -439,22 +444,26 @@ export function SHADWorkbench() {
               </span>
             </Button>
 
-            <Button
-              variant="secondary"
-              size="small"
-              leadingIcon={RiCommandLine}
-              onClick={() => setPaletteOpen(true)}
-            >
-              <span className="hidden sm:inline">Commands</span>
-              <Kbd>⌘K</Kbd>
-            </Button>
+            {/* Keep Commands & minimized Dark/Light toggle paired together across all viewports */}
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Button
+                variant="secondary"
+                size="small"
+                leadingIcon={RiCommandLine}
+                aria-label="Open command palette"
+                onClick={() => setPaletteOpen(true)}
+              >
+                <span className="hidden lg:inline">Commands</span>
+                <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
+              </Button>
 
-            <ThemeToggle
-              collapsed
-              className="size-8 rounded-lg border border-border-button-default bg-background-primary-default shadow-xs hover:border-border-button-hover hover:bg-background-primary-hover active:border-border-button-active active:bg-background-primary-active [&>svg]:size-4"
-            />
+              <ThemeToggle
+                collapsed
+                className="size-8 shrink-0 rounded-lg border border-border-button-default bg-background-primary-default shadow-xs hover:border-border-button-hover hover:bg-background-primary-hover active:border-border-button-active active:bg-background-primary-active [&>svg]:size-4"
+              />
+            </div>
 
-            <FontSizeControl />
+            <FontSizeControl className="shrink-0" />
           </div>
         </div>
       </header>
@@ -486,10 +495,10 @@ export function SHADWorkbench() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="shrink-0 rounded-3xl border border-border-button-default bg-background-primary-default p-5"
+            className="shrink-0 rounded-3xl border border-border-button-default bg-background-primary-default p-4 sm:p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     dir="ltr"
@@ -497,7 +506,12 @@ export function SHADWorkbench() {
                   >
                     <bdi>{payload.accession_code}</bdi>
                   </span>
-                  <Chip variant="caption" color="soft">
+                  <Chip
+                    variant="caption"
+                    color="soft"
+                    title={payload.motif_metadata.provenance_region}
+                    className="inline-block max-w-64 truncate align-middle sm:max-w-md xl:max-w-2xl"
+                  >
                     {payload.motif_metadata.provenance_region}
                   </Chip>
                   <Chip variant="caption" color="cyan">
@@ -514,7 +528,7 @@ export function SHADWorkbench() {
               </div>
 
               {/* Quick Swatch Strip + 1-Click 3D Relief Studio Launcher */}
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1.5 rounded-2xl border border-separator-border bg-background-secondary-default px-3 py-2">
                   {payload.color_system.swatches.map((sw) => (
                     <div
@@ -550,7 +564,7 @@ export function SHADWorkbench() {
             onSelectionChange={(key) => setActiveTab(String(key))}
             className="flex min-h-0 flex-1 flex-col gap-4"
           >
-            <div className="shrink-0 rounded-2xl border border-border-button-default bg-background-primary-default px-4 pt-1">
+            <div className="shrink-0 overflow-x-auto rounded-2xl border border-border-button-default bg-background-primary-default px-3 pt-1 [scrollbar-width:none] sm:px-4 [&::-webkit-scrollbar]:hidden">
               <TabList aria-label="Heritage digitization pipeline stages">
                 <Tab id="dossier" icon={RiArchiveDrawerLine}>
                   1. Archivist Dossier & Taboo Gate
