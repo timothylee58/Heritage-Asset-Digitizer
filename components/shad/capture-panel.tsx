@@ -191,7 +191,7 @@ export function CapturePanel({
         : "error";
 
   return (
-    <aside className="flex w-full shrink-0 flex-col gap-5 lg:w-[380px] xl:w-[404px]">
+    <aside className="flex w-full shrink-0 flex-col gap-5 lg:w-96 xl:w-100">
       {/* Left Rail Camera Logo Header Card */}
       <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
         <div className="flex items-center gap-3.5">

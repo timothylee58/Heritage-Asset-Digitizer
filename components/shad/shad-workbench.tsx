@@ -9,7 +9,7 @@ import {
   RiCodeBoxLine,
   RiCommandLine,
   RiFileCopyLine,
-  RiGridLine,
+  RiFontSize2,
   RiKey2Line,
   RiPaletteLine,
   RiScan2Line,
@@ -42,6 +42,12 @@ import {
 } from "@/components/foundations/scroll-fade/scroll-fade";
 import { CapturePanel } from "@/components/shad/capture-panel";
 import { DossierPanel } from "@/components/shad/dossier-panel";
+import {
+  FONT_SCALE_OPTIONS,
+  FontSizeControl,
+  applyFontScale,
+  type FontScale,
+} from "@/components/shad/font-size-control";
 import { GeometryStudio } from "@/components/shad/geometry-studio";
 import { PaletteTokensPanel } from "@/components/shad/palette-tokens-panel";
 import { PayloadExportPanel } from "@/components/shad/payload-export-panel";
@@ -443,7 +449,9 @@ export function SHADWorkbench() {
               <Kbd>⌘K</Kbd>
             </Button>
 
-            <ThemeToggle />
+            <FontSizeControl />
+
+            <ThemeToggle appearance="segmented" size="small" />
           </div>
         </div>
       </header>
@@ -502,16 +510,27 @@ export function SHADWorkbench() {
                 </p>
               </div>
 
-              {/* Quick Swatch Strip */}
-              <div className="flex items-center gap-1.5 rounded-2xl border border-separator-border bg-background-secondary-default px-3 py-2">
-                {payload.color_system.swatches.map((sw) => (
-                  <div
-                    key={sw.name}
-                    title={`${sw.name}: ${sw.restored_hex}`}
-                    style={{ backgroundColor: sw.restored_hex }}
-                    className="size-6 rounded-full border border-separator-border"
-                  />
-                ))}
+              {/* Quick Swatch Strip + 1-Click 3D Relief Studio Launcher */}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1.5 rounded-2xl border border-separator-border bg-background-secondary-default px-3 py-2">
+                  {payload.color_system.swatches.map((sw) => (
+                    <div
+                      key={sw.name}
+                      title={`${sw.name}: ${sw.restored_hex}`}
+                      style={{ backgroundColor: sw.restored_hex }}
+                      className="size-6 rounded-full border border-separator-border"
+                    />
+                  ))}
+                </div>
+
+                <Button
+                  variant={activeTab === "geometry" ? "primary" : "secondary"}
+                  size="small"
+                  leadingIcon={RiBox3Line}
+                  onClick={() => setActiveTab("geometry")}
+                >
+                  3D Relief Studio
+                </Button>
               </div>
             </div>
 
@@ -540,8 +559,8 @@ export function SHADWorkbench() {
                 >
                   2. HEX / OKLCH & Live UI Tokens
                 </Tab>
-                <Tab id="geometry" icon={RiGridLine}>
-                  3. Kiln Restoration, SVG & 3D Slab
+                <Tab id="geometry" icon={RiBox3Line}>
+                  3. 3D Relief Studio, Loupe & SVG
                 </Tab>
                 <Tab id="payload" icon={RiCodeBoxLine}>
                   4. SHAD JSON & Engine Prompts
@@ -648,7 +667,16 @@ export function SHADWorkbench() {
             setPaletteOpen(false);
             return;
           }
-          if (action === "run:digitize") {
+          if (action.startsWith("font:")) {
+            const nextScale = action.slice(5) as FontScale;
+            applyFontScale(nextScale);
+            setPaletteOpen(false);
+            return;
+          }
+          if (action === "view:3d") {
+            setActiveTab("geometry");
+            setPaletteOpen(false);
+          } else if (action === "run:digitize") {
             setPaletteOpen(false);
             void handleDigitizeLive();
           } else if (action === "run:restore") {
@@ -675,7 +703,10 @@ export function SHADWorkbench() {
           }
         }}
       >
-        <CommandPaletteSection title="Gemini 4 Frontier Quartet">
+        <CommandPaletteSection title="Gemini 4 Frontier Quartet & 3D Studio">
+          <CommandPaletteItem id="view:3d" icon={RiBox3Line}>
+            Open 3D Architectural Glaze & Relief Studio
+          </CommandPaletteItem>
           <CommandPaletteItem id="run:digitize" icon={RiScan2Line}>
             Digitize Active Specimen via Gemini 4 + Decision Gate
           </CommandPaletteItem>
@@ -695,6 +726,18 @@ export function SHADWorkbench() {
               icon={RiArchiveDrawerLine}
             >
               {preset.short_label} ({preset.settlement})
+            </CommandPaletteItem>
+          ))}
+        </CommandPaletteSection>
+
+        <CommandPaletteSection title="Text Size & Accessibility (A/a)">
+          {FONT_SCALE_OPTIONS.map((opt) => (
+            <CommandPaletteItem
+              key={opt.id}
+              id={`font:${opt.id}`}
+              icon={RiFontSize2}
+            >
+              {opt.label} — {opt.glyph}
             </CommandPaletteItem>
           ))}
         </CommandPaletteSection>
